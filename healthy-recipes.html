@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Turquoise Table — 115 Healthy Recipes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --deep: #073b3f;
+    --teal: #0f8b8d;
+    --turquoise: #2dd4c4;
+    --turquoise-soft: #d3f3ee;
+    --sand: #faf7f0;
+    --paper: #ffffff;
+    --ink: #0c2b2c;
+    --ink-soft: #4b6664;
+    --line: #d7ebe6;
+    --coral: #ff8a65;
+    --radius: 18px;
+    --shadow: 0 10px 30px rgba(7, 59, 63, 0.08);
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--sand);
+    color: var(--ink);
+    font-family: 'Manrope', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--deep);
+  }
+  a{ color: inherit; }
+  ::selection{ background: var(--turquoise); color: var(--deep); }
+
+  /* ---------- Texture / background ---------- */
+  .grain-bg{
+    position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .5;
+    background-image: radial-gradient(circle at 1px 1px, rgba(15,139,141,0.10) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+
+  /* ---------- Header / Nav ---------- */
+  header.site{
+    position: sticky; top:0; z-index: 40;
+    background: rgba(250,247,240,0.86);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-wrap{
+    max-width: 1180px; margin: 0 auto; padding: 16px 28px;
+    display:flex; align-items:center; justify-content: space-between; gap: 24px;
+  }
+  .brandmark{ display:flex; align-items:center; gap:10px; }
+  .brandmark .dot{
+    width: 34px; height:34px; border-radius: 50%;
+    background: conic-gradient(from 210deg, var(--turquoise), var(--teal), var(--deep), var(--turquoise));
+    box-shadow: inset 0 0 0 3px var(--sand), inset 0 0 0 5px var(--turquoise);
+  }
+  .brandmark .word{ font-family:'Fraunces', serif; font-weight:700; font-size:1.15rem; color:var(--deep); }
+  .brandmark .word span{ color: var(--teal); font-style: italic; font-weight: 500; }
+
+  .search-box{
+    flex:1; max-width: 360px; position: relative;
+  }
+  .search-box input{
+    width:100%; padding: 10px 16px 10px 38px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--paper);
+    font-family:'Manrope'; font-size: 0.92rem; color: var(--ink);
+    outline: none; transition: box-shadow .2s, border-color .2s;
+  }
+  .search-box input:focus{ border-color: var(--turquoise); box-shadow: 0 0 0 4px var(--turquoise-soft); }
+  .search-box svg{ position:absolute; left:13px; top:50%; transform: translateY(-50%); width:16px; height:16px; color: var(--ink-soft); }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position: relative; z-index: 1;
+    max-width: 1180px; margin: 0 auto; padding: 76px 28px 40px;
+    display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size: .72rem; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--teal); font-weight: 700; margin-bottom: 18px;
+  }
+  .eyebrow::before{ content:""; width: 22px; height: 2px; background: var(--coral); display:inline-block; }
+  .hero h1{
+    font-size: clamp(2.4rem, 4.6vw, 4.1rem);
+    line-height: 1.02; margin: 0 0 22px;
+  }
+  .hero h1 em{ font-style: italic; color: var(--teal); }
+  .hero p.lede{
+    font-size: 1.08rem; color: var(--ink-soft); max-width: 46ch; line-height: 1.6; margin: 0 0 30px;
+  }
+  .stat-row{ display:flex; gap: 28px; flex-wrap: wrap; }
+  .stat{ }
+  .stat .n{ font-family:'Fraunces', serif; font-size: 2rem; font-weight: 700; color: var(--deep); }
+  .stat .l{ font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-soft); }
+
+  .hero-art{
+    position: relative; aspect-ratio: 1/1; border-radius: 28px;
+    background: linear-gradient(155deg, var(--turquoise) 0%, var(--teal) 55%, var(--deep) 100%);
+    overflow: hidden; box-shadow: var(--shadow);
+  }
+  .hero-art svg{ position:absolute; inset:0; width:100%; height:100%; }
+  .hero-art .plate-label{
+    position:absolute; left:24px; bottom:24px; right:24px;
+    color: #eafffb; font-family:'Fraunces', serif; font-size: 1rem; font-style: italic;
+    border-top: 1px solid rgba(255,255,255,.35); padding-top: 12px;
+  }
+
+  /* ---------- Category filter bar ---------- */
+  .filter-bar{
+    position: sticky; top: 68px; z-index: 30;
+    background: var(--sand);
+    padding: 14px 0 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  .filter-inner{
+    max-width: 1180px; margin: 0 auto; padding: 0 28px;
+    display:flex; gap: 10px; overflow-x: auto; scrollbar-width: none;
+  }
+  .filter-inner::-webkit-scrollbar{ display:none; }
+  .chip{
+    flex: none; display:flex; align-items:center; gap:8px;
+    padding: 9px 18px; border-radius: 999px; border: 1px solid var(--line);
+    background: var(--paper); font-size: .88rem; font-weight: 600; color: var(--ink-soft);
+    cursor: pointer; transition: all .18s ease; white-space: nowrap;
+  }
+  .chip .num{
+    font-family:'Fraunces', serif; font-size: .72rem; color: var(--teal); font-weight: 700;
+  }
+  .chip:hover{ border-color: var(--turquoise); color: var(--deep); }
+  .chip.active{
+    background: var(--deep); border-color: var(--deep); color: #eafffb;
+  }
+  .chip.active .num{ color: var(--turquoise); }
+
+  /* ---------- Main / sections ---------- */
+  main{ position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 8px 28px 40px; }
+
+  .section-head{
+    display:flex; align-items: baseline; justify-content: space-between;
+    margin: 56px 0 22px; gap: 16px; flex-wrap: wrap;
+  }
+  .section-head .tag{
+    font-family:'Fraunces', serif; font-size: .8rem; color: var(--turquoise); font-weight:700;
+    border: 1px solid var(--turquoise); border-radius: 999px; padding: 3px 12px; margin-right: 12px;
+  }
+  .section-head h2{ font-size: 1.9rem; margin:0; display:inline; }
+  .section-head .count{ font-size: .9rem; color: var(--ink-soft); }
+
+  .grid{
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 18px;
+  }
+
+  .card{
+    background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    display:flex; flex-direction: column; gap: 12px; position: relative; overflow:hidden;
+  }
+  .card::before{
+    content:""; position:absolute; top:0; left:0; right:0; height: 4px;
+    background: linear-gradient(90deg, var(--turquoise), var(--teal));
+    transform: scaleX(0); transform-origin: left; transition: transform .25s ease;
+  }
+  .card:hover{ transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--turquoise); }
+  .card:hover::before{ transform: scaleX(1); }
+  .card h3{ font-size: 1.12rem; margin:0; line-height:1.3; }
+  .card .meta{ display:flex; align-items:center; gap: 10px; font-size: .8rem; color: var(--ink-soft); }
+  .card .meta .time{ display:flex; align-items:center; gap:5px; }
+  .card .taglist{ display:flex; gap:6px; flex-wrap: wrap; }
+  .card .taglist span{
+    font-size: .68rem; text-transform: uppercase; letter-spacing:.04em; font-weight:700;
+    color: var(--teal); background: var(--turquoise-soft); padding: 3px 9px; border-radius: 999px;
+  }
+  .card .ing-preview{ font-size: .84rem; color: var(--ink-soft); line-height:1.5; margin:0; }
+  .card .open-hint{
+    margin-top: auto; font-size: .78rem; font-weight:700; color: var(--deep);
+    display:flex; align-items:center; gap:6px;
+  }
+
+  .empty-state{
+    text-align:center; padding: 60px 20px; color: var(--ink-soft); display:none;
+  }
+  .empty-state.show{ display:block; }
+
+  /* ---------- Modal ---------- */
+  .overlay{
+    position: fixed; inset:0; background: rgba(7,25,26,0.55); backdrop-filter: blur(3px);
+    display:none; align-items:center; justify-content:center; z-index: 100; padding: 24px;
+  }
+  .overlay.show{ display:flex; }
+  .modal{
+    background: var(--paper); max-width: 560px; width:100%; max-height: 86vh; overflow-y:auto;
+    border-radius: 22px; padding: 34px; position: relative; box-shadow: 0 30px 60px rgba(0,0,0,.3);
+    animation: pop .22s ease;
+  }
+  @keyframes pop{ from{ transform: translateY(14px) scale(.98); opacity:0;} to{ transform:none; opacity:1;} }
+  .modal-close{
+    position:absolute; top:18px; right:18px; width:34px; height:34px; border-radius:50%;
+    border:1px solid var(--line); background: var(--sand); cursor:pointer; font-size: 1rem; color: var(--ink-soft);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .modal-close:hover{ background: var(--turquoise-soft); color: var(--deep); }
+  .modal .cat-tag{
+    font-size:.72rem; text-transform:uppercase; letter-spacing:.1em; color: var(--teal); font-weight:800;
+  }
+  .modal h3{ font-size: 1.6rem; margin: 8px 0 10px; }
+  .modal .meta{ display:flex; gap:14px; color: var(--ink-soft); font-size:.88rem; margin-bottom: 18px; }
+  .modal .taglist{ display:flex; gap:6px; flex-wrap:wrap; margin-bottom: 22px; }
+  .modal .taglist span{
+    font-size: .68rem; text-transform: uppercase; font-weight:700; color: var(--teal);
+    background: var(--turquoise-soft); padding: 3px 9px; border-radius: 999px;
+  }
+  .modal h4{
+    font-family:'Fraunces', serif; font-size: .95rem; color: var(--deep); margin: 0 0 10px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .modal h4::before{ content:""; width:16px; height:2px; background: var(--coral); display:inline-block; }
+  .modal ul{ margin: 0 0 24px; padding-left: 20px; color: var(--ink); font-size:.94rem; line-height:1.7; }
+  .modal ol{ margin: 0; padding-left: 20px; color: var(--ink); font-size:.94rem; line-height:1.8; }
+  .modal li::marker{ color: var(--teal); }
+
+  /* ---------- Footer ---------- */
+  footer{
+    position: relative; z-index:1; margin-top: 60px;
+    background: var(--deep); color: #d7f4ef; padding: 50px 28px 26px;
+  }
+  .footer-inner{ max-width: 1180px; margin:0 auto; }
+  .footer-top{ display:flex; justify-content: space-between; align-items:flex-start; gap: 24px; flex-wrap: wrap; }
+  footer .brandmark .word{ color: #eafffb; }
+  footer .brandmark .dot{ box-shadow: inset 0 0 0 3px var(--deep), inset 0 0 0 5px var(--turquoise); }
+  footer p.tag{ max-width: 34ch; color: #9fd4cb; font-size: .92rem; line-height:1.6; margin-top: 10px;}
+  .footer-cats{ display:flex; gap: 32px; flex-wrap: wrap; }
+  .footer-cats div h5{ font-size:.72rem; text-transform:uppercase; letter-spacing:.1em; color:#6fb8ae; margin: 0 0 10px;}
+  .footer-cats div a{ display:block; font-size:.88rem; color:#d7f4ef; text-decoration:none; margin-bottom:7px; opacity:.85;}
+  .footer-cats div a:hover{ opacity:1; color: var(--turquoise); }
+  .footer-bottom{
+    margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(215,244,239,0.14);
+    display:flex; justify-content: space-between; flex-wrap:wrap; gap:10px;
+    font-size: .78rem; color: #6fb8ae;
+  }
+  .signature{ text-transform: lowercase; letter-spacing: .02em; }
+
+  @media (max-width: 860px){
+    .hero{ grid-template-columns: 1fr; padding-top: 44px; }
+    .hero-art{ max-width: 320px; margin: 0 auto; }
+    .nav-wrap{ flex-wrap: wrap; }
+    .search-box{ order: 3; max-width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .card, .chip, .modal{ transition:none; animation:none; }
+  }
+</style>
+</head>
+<body>
+<div class="grain-bg"></div>
+
+<header class="site">
+  <div class="nav-wrap">
+    <div class="brandmark">
+      <span class="dot"></span>
+      <span class="word">The Turquoise Table <span>— healthy recipes</span></span>
+    </div>
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="searchInput" type="text" placeholder="Search 115 recipes…" autocomplete="off">
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">100 recipes + 15 healthy drinks</div>
+    <h1>Nourishing food,<br>plated in <em>turquoise</em>.</h1>
+    <p class="lede">A single collection of wholesome breakfasts, lunches, dinners, desserts and sipping drinks — every recipe built from real, unprocessed ingredients, ready in one sitting.</p>
+    <div class="stat-row">
+      <div class="stat"><div class="n">25</div><div class="l">Breakfast</div></div>
+      <div class="stat"><div class="n">25</div><div class="l">Lunch</div></div>
+      <div class="stat"><div class="n">25</div><div class="l">Dinner</div></div>
+      <div class="stat"><div class="n">25</div><div class="l">Dessert</div></div>
+      <div class="stat"><div class="n">15</div><div class="l">Drinks</div></div>
+    </div>
+  </div>
+  <div class="hero-art">
+    <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">
+      <circle cx="200" cy="150" r="150" fill="rgba(255,255,255,0.08)"/>
+      <circle cx="200" cy="150" r="110" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+      <circle cx="120" cy="330" r="46" fill="rgba(255,255,255,0.12)"/>
+      <circle cx="300" cy="300" r="26" fill="rgba(255,255,255,0.18)"/>
+      <path d="M60 150 Q200 80 340 150" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" fill="none"/>
+    </svg>
+    <div class="plate-label">"Eat well, every course of the day."</div>
+  </div>
+</section>
+
+<nav class="filter-bar">
+  <div class="filter-inner" id="filterBar">
+    <div class="chip active" data-cat="all">All recipes <span class="num">115</span></div>
+    <div class="chip" data-cat="breakfast">Breakfast <span class="num">25</span></div>
+    <div class="chip" data-cat="lunch">Lunch <span class="num">25</span></div>
+    <div class="chip" data-cat="dinner">Dinner <span class="num">25</span></div>
+    <div class="chip" data-cat="dessert">Dessert <span class="num">25</span></div>
+    <div class="chip" data-cat="drinks">Healthy Drinks <span class="num">15</span></div>
+  </div>
+</nav>
+
+<main id="main">
+  
+  <div class="empty-state" id="emptyState">No recipes match your search — try another ingredient or dish name.</div>
+</main>
+
+<div class="overlay" id="overlay">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="brandmark"><span class="dot"></span><span class="word">The Turquoise Table</span></div>
+        <p class="tag">115 healthy recipes for breakfast, lunch, dinner, dessert and drinks — built for everyday, wholesome eating.</p>
+      </div>
+      <div class="footer-cats">
+        <div><h5>Breakfast</h5><a href="#cat-breakfast">25 recipes</a></div>
+        <div><h5>Lunch</h5><a href="#cat-lunch">25 recipes</a></div>
+        <div><h5>Dinner</h5><a href="#cat-dinner">25 recipes</a></div>
+        <div><h5>Dessert</h5><a href="#cat-dessert">25 recipes</a></div>
+        <div><h5>Healthy Drinks</h5><a href="#cat-drinks">15 recipes</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 The Turquoise Table. All recipes for personal, non-commercial use.</span>
+      <span class="signature">designed by laura klimczak</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const DATA = {"breakfast": [{"title": "Greek Yogurt Berry Bowl", "time": "5 min", "tags": ["high-protein", "quick"], "ingredients": ["1 cup plain Greek yogurt", "1/2 cup mixed berries", "1 tbsp honey", "2 tbsp granola", "1 tbsp chia seeds"], "steps": ["Spoon yogurt into a bowl.", "Top with berries, granola and chia seeds.", "Drizzle with honey and serve."]}, {"title": "Overnight Oats with Banana", "time": "5 min + overnight", "tags": ["vegan-option", "fiber"], "ingredients": ["1/2 cup rolled oats", "1/2 cup milk of choice", "1/4 cup yogurt", "1/2 banana, sliced", "1 tsp cinnamon"], "steps": ["Stir oats, milk, yogurt and cinnamon in a jar.", "Refrigerate overnight.", "Top with banana slices before eating."]}, {"title": "Veggie Egg White Omelette", "time": "10 min", "tags": ["high-protein", "low-carb"], "ingredients": ["4 egg whites", "1/4 cup spinach", "1/4 cup diced tomato", "2 tbsp diced onion", "Pinch of pepper"], "steps": ["Whisk egg whites with pepper.", "Sauté vegetables in a nonstick pan for 2 minutes.", "Pour in egg whites, cook until set, fold and serve."]}, {"title": "Avocado Toast with Poached Egg", "time": "10 min", "tags": ["fiber", "high-protein"], "ingredients": ["1 slice whole-grain bread", "1/2 avocado, mashed", "1 egg", "Chili flakes", "Lemon juice"], "steps": ["Toast the bread.", "Spread mashed avocado with a squeeze of lemon.", "Top with a poached egg and chili flakes."]}, {"title": "Chia Seed Pudding", "time": "5 min + chill", "tags": ["vegan", "fiber"], "ingredients": ["3 tbsp chia seeds", "1 cup almond milk", "1 tsp vanilla", "1 tsp maple syrup", "Fresh fruit to top"], "steps": ["Whisk chia seeds, milk, vanilla and syrup.", "Refrigerate at least 3 hours or overnight.", "Stir and top with fresh fruit."]}, {"title": "Whole-Grain Pancakes", "time": "20 min", "tags": ["fiber"], "ingredients": ["1 cup whole-wheat flour", "1 egg", "1 cup milk", "1 tsp baking powder", "1 tsp honey"], "steps": ["Mix all ingredients into a smooth batter.", "Cook 1/4-cup portions on a hot nonstick pan until bubbles form.", "Flip and cook until golden; serve with fruit."]}, {"title": "Spinach and Feta Egg Muffins", "time": "25 min", "tags": ["high-protein", "low-carb"], "ingredients": ["6 eggs", "1 cup chopped spinach", "1/4 cup crumbled feta", "1/4 cup diced peppers", "Pepper to taste"], "steps": ["Whisk eggs with pepper.", "Divide vegetables and feta into a muffin tin, pour egg over.", "Bake at 180°C (350°F) for 18 minutes."]}, {"title": "Tropical Smoothie Bowl", "time": "10 min", "tags": ["vegan", "fiber"], "ingredients": ["1 frozen banana", "1/2 cup frozen mango", "1/2 cup coconut milk", "Granola and kiwi to top"], "steps": ["Blend banana, mango and coconut milk until thick.", "Pour into a bowl.", "Top with granola and sliced kiwi."]}, {"title": "Cottage Cheese with Peaches", "time": "5 min", "tags": ["high-protein", "quick"], "ingredients": ["1 cup cottage cheese", "1 sliced peach", "1 tbsp chopped walnuts", "Drizzle of honey"], "steps": ["Spoon cottage cheese into a bowl.", "Top with sliced peach and walnuts.", "Finish with a light drizzle of honey."]}, {"title": "Steel-Cut Oatmeal with Apples", "time": "25 min", "tags": ["fiber", "vegan-option"], "ingredients": ["1/2 cup steel-cut oats", "1 cup water", "1/2 diced apple", "1 tsp cinnamon", "1 tbsp almond butter"], "steps": ["Simmer oats in water for 20 minutes, stirring occasionally.", "Stir in diced apple and cinnamon.", "Top with almond butter and serve."]}, {"title": "Breakfast Burrito with Black Beans", "time": "15 min", "tags": ["high-protein", "fiber"], "ingredients": ["1 whole-wheat tortilla", "2 scrambled eggs", "1/4 cup black beans", "2 tbsp salsa", "Handful of spinach"], "steps": ["Scramble eggs with spinach.", "Warm beans and salsa.", "Fill tortilla with eggs, beans and salsa; roll and serve."]}, {"title": "Quinoa Breakfast Bowl", "time": "20 min", "tags": ["gluten-free", "fiber"], "ingredients": ["1/2 cup cooked quinoa", "1/2 cup milk", "1/2 sliced banana", "1 tbsp maple syrup", "Pinch of cinnamon"], "steps": ["Warm quinoa with milk over low heat.", "Stir in cinnamon and maple syrup.", "Top with banana slices."]}, {"title": "Smoked Salmon and Cucumber Bagel", "time": "10 min", "tags": ["high-protein", "omega-3"], "ingredients": ["1 whole-grain bagel", "2 tbsp light cream cheese", "50g smoked salmon", "4 cucumber slices", "Fresh dill"], "steps": ["Toast and split the bagel.", "Spread cream cheese on both halves.", "Layer salmon, cucumber and dill; close and serve."]}, {"title": "Buckwheat Crepes with Berries", "time": "20 min", "tags": ["gluten-free"], "ingredients": ["1 cup buckwheat flour", "2 eggs", "1 cup milk", "1/2 cup mixed berries", "1 tsp honey"], "steps": ["Whisk flour, eggs and milk into a thin batter.", "Cook thin crepes in a lightly oiled pan.", "Fill with berries and a drizzle of honey."]}, {"title": "Almond Butter Banana Toast", "time": "5 min", "tags": ["quick", "fiber"], "ingredients": ["1 slice whole-grain bread", "2 tbsp almond butter", "1/2 banana, sliced", "Pinch of cinnamon"], "steps": ["Toast the bread.", "Spread almond butter generously.", "Top with banana slices and cinnamon."]}, {"title": "Turkey and Veggie Breakfast Hash", "time": "20 min", "tags": ["high-protein", "low-carb"], "ingredients": ["150g ground turkey", "1 diced sweet potato", "1/2 diced bell pepper", "1/2 diced onion", "Paprika to taste"], "steps": ["Cook sweet potato cubes in a pan until tender, about 8 minutes.", "Add turkey, onion and pepper; cook through.", "Season with paprika and serve hot."]}, {"title": "Matcha Overnight Oats", "time": "5 min + overnight", "tags": ["vegan", "antioxidant"], "ingredients": ["1/2 cup rolled oats", "1/2 cup oat milk", "1/2 tsp matcha powder", "1 tbsp maple syrup", "Sliced almonds to top"], "steps": ["Whisk oat milk with matcha until smooth.", "Combine with oats and syrup in a jar; refrigerate overnight.", "Top with sliced almonds before serving."]}, {"title": "Mushroom and Spinach Frittata", "time": "30 min", "tags": ["high-protein", "low-carb"], "ingredients": ["6 eggs", "1 cup sliced mushrooms", "1 cup spinach", "2 tbsp grated parmesan", "Pepper to taste"], "steps": ["Sauté mushrooms and spinach until soft.", "Pour whisked eggs and parmesan over vegetables in an oven-safe pan.", "Bake at 180°C (350°F) for 15 minutes until set."]}, {"title": "Berry and Nut Bircher Muesli", "time": "10 min + overnight", "tags": ["vegan-option", "fiber"], "ingredients": ["1/2 cup rolled oats", "1/2 cup apple juice", "1/4 cup yogurt", "1 grated apple", "2 tbsp chopped nuts"], "steps": ["Combine oats, apple juice and yogurt.", "Stir in grated apple; refrigerate overnight.", "Top with chopped nuts before serving."]}, {"title": "Protein Pancakes with Peanut Butter", "time": "15 min", "tags": ["high-protein"], "ingredients": ["1 scoop vanilla protein powder", "1 ripe banana", "2 eggs", "1 tbsp peanut butter", "Pinch of baking powder"], "steps": ["Blend banana, eggs, protein powder and baking powder until smooth.", "Cook small pancakes on a nonstick pan.", "Drizzle with peanut butter and serve."]}, {"title": "Tomato and Basil Egg Scramble", "time": "10 min", "tags": ["low-carb", "quick"], "ingredients": ["3 eggs", "1/2 cup diced tomato", "2 tbsp fresh basil", "1 tbsp olive oil", "Pepper to taste"], "steps": ["Heat olive oil in a pan and soften tomatoes.", "Add whisked eggs and scramble gently.", "Finish with fresh basil and pepper."]}, {"title": "Pumpkin Spice Smoothie", "time": "5 min", "tags": ["vegan", "antioxidant"], "ingredients": ["1/2 cup pumpkin puree", "1 banana", "1 cup almond milk", "1/2 tsp pumpkin spice", "1 tbsp maple syrup"], "steps": ["Add all ingredients to a blender.", "Blend until smooth and creamy.", "Pour into a glass and serve chilled."]}, {"title": "Ricotta and Fig Toast", "time": "10 min", "tags": ["fiber"], "ingredients": ["1 slice whole-grain bread", "3 tbsp ricotta cheese", "2 fresh figs, sliced", "1 tsp honey", "Chopped pistachios"], "steps": ["Toast the bread and spread ricotta.", "Arrange fig slices on top.", "Drizzle with honey and scatter pistachios."]}, {"title": "Sweet Potato Breakfast Bowl", "time": "25 min", "tags": ["fiber", "gluten-free"], "ingredients": ["1 baked sweet potato", "2 tbsp almond butter", "1 tbsp chia seeds", "1/4 cup berries", "Pinch of cinnamon"], "steps": ["Split the baked sweet potato in a bowl and mash lightly.", "Top with almond butter and berries.", "Sprinkle chia seeds and cinnamon before serving."]}, {"title": "Apple Cinnamon Quinoa Porridge", "time": "20 min", "tags": ["gluten-free", "fiber"], "ingredients": ["1/2 cup quinoa", "1 cup milk", "1 diced apple", "1 tsp cinnamon", "1 tbsp honey"], "steps": ["Simmer quinoa in milk for 15 minutes until creamy.", "Stir in diced apple and cinnamon.", "Sweeten with honey and serve warm."]}], "lunch": [{"title": "Grilled Chicken Caesar Salad", "time": "20 min", "tags": ["high-protein", "low-carb"], "ingredients": ["150g grilled chicken breast", "2 cups romaine lettuce", "2 tbsp light Caesar dressing", "2 tbsp shaved parmesan", "Whole-grain croutons"], "steps": ["Slice grilled chicken.", "Toss lettuce with dressing.", "Top with chicken, parmesan and croutons."]}, {"title": "Quinoa Chickpea Salad", "time": "15 min", "tags": ["vegan", "fiber"], "ingredients": ["1 cup cooked quinoa", "1 cup chickpeas", "1/2 cucumber, diced", "1/4 cup parsley", "2 tbsp lemon vinaigrette"], "steps": ["Combine quinoa and chickpeas in a bowl.", "Add cucumber and parsley.", "Toss with lemon vinaigrette and serve."]}, {"title": "Turkey and Avocado Wrap", "time": "10 min", "tags": ["high-protein", "quick"], "ingredients": ["1 whole-wheat tortilla", "100g sliced turkey breast", "1/4 avocado, sliced", "Handful of lettuce", "1 tbsp mustard"], "steps": ["Spread mustard on the tortilla.", "Layer turkey, avocado and lettuce.", "Roll tightly and slice in half."]}, {"title": "Lentil Soup with Vegetables", "time": "35 min", "tags": ["vegan", "fiber"], "ingredients": ["1 cup red lentils", "1 diced carrot", "1 diced celery stalk", "1 diced onion", "4 cups vegetable broth"], "steps": ["Sauté onion, carrot and celery for 5 minutes.", "Add lentils and broth; simmer 25 minutes.", "Season and blend partially if desired, then serve."]}, {"title": "Salmon and Asparagus Bowl", "time": "25 min", "tags": ["omega-3", "low-carb"], "ingredients": ["150g salmon fillet", "1 cup asparagus", "1/2 cup cooked brown rice", "1 tbsp olive oil", "Lemon wedge"], "steps": ["Roast salmon and asparagus with olive oil at 200°C for 15 minutes.", "Fluff the brown rice.", "Assemble bowl and finish with lemon juice."]}, {"title": "Caprese Whole-Grain Sandwich", "time": "10 min", "tags": ["vegetarian", "quick"], "ingredients": ["2 slices whole-grain bread", "2 slices fresh mozzarella", "1 sliced tomato", "Fresh basil leaves", "1 tsp balsamic glaze"], "steps": ["Layer mozzarella and tomato on bread.", "Add basil leaves.", "Drizzle with balsamic glaze and close sandwich."]}, {"title": "Thai Peanut Noodle Salad", "time": "20 min", "tags": ["vegan-option", "fiber"], "ingredients": ["150g soba noodles", "1/2 cup shredded carrot", "1/2 cup shredded cabbage", "2 tbsp peanut sauce", "Chopped peanuts"], "steps": ["Cook soba noodles and cool under water.", "Toss with carrot, cabbage and peanut sauce.", "Top with chopped peanuts before serving."]}, {"title": "Mediterranean Tuna Salad", "time": "15 min", "tags": ["high-protein", "low-carb"], "ingredients": ["1 can tuna in water, drained", "1/4 cup diced cucumber", "1/4 cup cherry tomatoes", "2 tbsp olives", "1 tbsp olive oil"], "steps": ["Combine tuna with cucumber and tomatoes.", "Add olives and drizzle with olive oil.", "Toss gently and serve chilled."]}, {"title": "Roasted Vegetable Grain Bowl", "time": "30 min", "tags": ["vegan", "fiber"], "ingredients": ["1 cup cooked farro", "1 cup roasted zucchini and peppers", "1/4 cup hummus", "Handful of arugula", "1 tbsp tahini dressing"], "steps": ["Roast vegetables at 200°C for 20 minutes.", "Layer farro and arugula in a bowl.", "Top with vegetables, hummus and tahini dressing."]}, {"title": "Chicken and Veggie Stir-Fry", "time": "20 min", "tags": ["high-protein", "low-carb"], "ingredients": ["150g diced chicken breast", "1 cup broccoli florets", "1/2 sliced bell pepper", "1 tbsp soy sauce", "1 tsp sesame oil"], "steps": ["Stir-fry chicken in sesame oil until cooked.", "Add broccoli and pepper, cook until tender-crisp.", "Toss with soy sauce and serve."]}, {"title": "Black Bean and Corn Salad", "time": "10 min", "tags": ["vegan", "fiber"], "ingredients": ["1 cup black beans", "1/2 cup corn kernels", "1/4 cup diced red onion", "1 lime, juiced", "2 tbsp cilantro"], "steps": ["Combine beans, corn and onion.", "Add lime juice and cilantro.", "Toss well and chill before serving."]}, {"title": "Shrimp and Avocado Salad", "time": "15 min", "tags": ["high-protein", "low-carb"], "ingredients": ["150g cooked shrimp", "1/2 avocado, diced", "2 cups mixed greens", "1 tbsp olive oil", "1 tbsp lime juice"], "steps": ["Toss mixed greens with olive oil and lime juice.", "Top with shrimp and diced avocado.", "Season lightly and serve."]}, {"title": "Chickpea Curry with Brown Rice", "time": "30 min", "tags": ["vegan", "fiber"], "ingredients": ["1 cup chickpeas", "1 cup diced tomato", "1/2 cup coconut milk", "1 tsp curry powder", "1/2 cup cooked brown rice"], "steps": ["Sauté curry powder briefly to release aroma.", "Add tomato, chickpeas and coconut milk; simmer 15 minutes.", "Serve over brown rice."]}, {"title": "Turkey Meatball Zucchini Bowl", "time": "30 min", "tags": ["high-protein", "low-carb"], "ingredients": ["150g ground turkey meatballs", "1 spiralized zucchini", "1/2 cup marinara sauce", "Grated parmesan", "Fresh basil"], "steps": ["Bake meatballs at 200°C for 18 minutes.", "Warm marinara sauce and toss with zucchini noodles.", "Top with meatballs, parmesan and basil."]}, {"title": "Falafel and Tabbouleh Plate", "time": "30 min", "tags": ["vegan", "fiber"], "ingredients": ["4 baked falafel", "1 cup tabbouleh", "2 tbsp hummus", "Whole-wheat pita", "Pickled vegetables"], "steps": ["Bake falafel until golden, about 20 minutes.", "Warm the pita.", "Plate falafel with tabbouleh, hummus and pickles."]}, {"title": "Egg Salad Lettuce Wraps", "time": "15 min", "tags": ["high-protein", "low-carb"], "ingredients": ["3 hard-boiled eggs, chopped", "2 tbsp Greek yogurt", "1 tsp mustard", "Large lettuce leaves", "Chopped chives"], "steps": ["Mash eggs with yogurt and mustard.", "Stir in chives.", "Spoon into lettuce leaves and wrap to eat."]}, {"title": "Beef and Broccoli Bowl", "time": "25 min", "tags": ["high-protein"], "ingredients": ["150g sliced lean beef", "1 cup broccoli florets", "1/2 cup cooked brown rice", "1 tbsp soy sauce", "1 tsp ginger, grated"], "steps": ["Stir-fry beef with ginger until browned.", "Add broccoli and cook until tender-crisp.", "Serve over brown rice with soy sauce."]}, {"title": "Vegetable Minestrone Soup", "time": "35 min", "tags": ["vegan", "fiber"], "ingredients": ["1 diced zucchini", "1 diced carrot", "1 cup cannellini beans", "1 cup diced tomato", "4 cups vegetable broth"], "steps": ["Sauté carrot and zucchini for 5 minutes.", "Add tomato, beans and broth; simmer 20 minutes.", "Season to taste and serve hot."]}, {"title": "Grilled Halloumi Salad", "time": "15 min", "tags": ["vegetarian", "low-carb"], "ingredients": ["100g halloumi, sliced", "2 cups mixed greens", "1/4 cup pomegranate seeds", "1 tbsp olive oil", "1 tbsp balsamic vinegar"], "steps": ["Grill halloumi slices until golden, about 2 minutes per side.", "Toss greens with olive oil and vinegar.", "Top with halloumi and pomegranate seeds."]}, {"title": "Chicken Quinoa Power Bowl", "time": "25 min", "tags": ["high-protein", "gluten-free"], "ingredients": ["150g grilled chicken", "1/2 cup cooked quinoa", "1/4 cup roasted sweet potato", "Handful of kale", "1 tbsp tahini dressing"], "steps": ["Massage kale lightly with a little olive oil.", "Layer quinoa, kale and sweet potato in a bowl.", "Top with chicken and drizzle with tahini dressing."]}, {"title": "Spinach and Feta Stuffed Pita", "time": "15 min", "tags": ["vegetarian", "fiber"], "ingredients": ["1 whole-wheat pita", "1 cup sautéed spinach", "2 tbsp crumbled feta", "1 tbsp hummus", "Sliced cucumber"], "steps": ["Sauté spinach until wilted.", "Spread hummus inside the pita.", "Fill with spinach, feta and cucumber."]}, {"title": "Poke-Style Salmon Bowl", "time": "20 min", "tags": ["omega-3", "gluten-free"], "ingredients": ["150g cubed raw-grade salmon", "1/2 cup cooked rice", "1/2 avocado, diced", "1 tbsp soy sauce", "1 tsp sesame seeds"], "steps": ["Toss salmon cubes with soy sauce.", "Assemble rice in a bowl and top with salmon and avocado.", "Sprinkle with sesame seeds before serving."]}, {"title": "White Bean and Kale Soup", "time": "30 min", "tags": ["vegan", "fiber"], "ingredients": ["1 cup white beans", "2 cups chopped kale", "1 diced onion", "4 cups vegetable broth", "1 tsp rosemary"], "steps": ["Sauté onion until soft.", "Add beans, kale, broth and rosemary; simmer 20 minutes.", "Season to taste and serve warm."]}, {"title": "Cobb Salad with Light Dressing", "time": "20 min", "tags": ["high-protein", "low-carb"], "ingredients": ["100g grilled chicken, diced", "1 hard-boiled egg", "1/4 avocado", "2 tbsp light vinaigrette", "2 cups mixed greens"], "steps": ["Arrange greens on a plate.", "Top with rows of chicken, egg and avocado.", "Drizzle with light vinaigrette and serve."]}, {"title": "Vietnamese Rice Paper Rolls", "time": "25 min", "tags": ["low-carb", "fiber"], "ingredients": ["8 rice paper wrappers", "100g cooked shrimp", "1 cup shredded lettuce and carrot", "Fresh mint and basil", "2 tbsp peanut dipping sauce"], "steps": ["Soften rice paper briefly in warm water.", "Layer shrimp, vegetables and herbs, then roll tightly.", "Serve with peanut dipping sauce."]}], "dinner": [{"title": "Baked Salmon with Roasted Vegetables", "time": "30 min", "tags": ["omega-3", "low-carb"], "ingredients": ["150g salmon fillet", "1 cup broccoli", "1 cup carrots", "1 tbsp olive oil", "Lemon and herbs"], "steps": ["Toss vegetables with olive oil; roast at 200°C for 20 minutes.", "Add salmon to the tray for the last 12 minutes.", "Finish with lemon juice and herbs."]}, {"title": "Grilled Chicken with Sweet Potato Mash", "time": "35 min", "tags": ["high-protein", "fiber"], "ingredients": ["150g chicken breast", "1 large sweet potato", "1 tbsp olive oil", "Paprika", "Steamed green beans"], "steps": ["Season and grill chicken until cooked through.", "Boil sweet potato and mash with olive oil.", "Serve chicken with mash and green beans."]}, {"title": "Vegetable Stir-Fry with Tofu", "time": "20 min", "tags": ["vegan", "low-carb"], "ingredients": ["150g firm tofu, cubed", "1 cup snap peas", "1/2 sliced bell pepper", "1 tbsp soy sauce", "1 tsp sesame oil"], "steps": ["Pan-fry tofu in sesame oil until golden.", "Add vegetables and stir-fry 5 minutes.", "Toss with soy sauce and serve."]}, {"title": "Turkey Chili with Beans", "time": "40 min", "tags": ["high-protein", "fiber"], "ingredients": ["300g ground turkey", "1 cup kidney beans", "1 cup diced tomato", "1 diced onion", "1 tbsp chili powder"], "steps": ["Brown turkey with onion.", "Add beans, tomato and chili powder; simmer 25 minutes.", "Season to taste and serve hot."]}, {"title": "Baked Cod with Lemon and Herbs", "time": "25 min", "tags": ["low-carb", "omega-3"], "ingredients": ["150g cod fillet", "1 tbsp olive oil", "Fresh dill and parsley", "1/2 lemon, sliced", "Steamed asparagus"], "steps": ["Place cod in a baking dish with lemon slices and herbs.", "Bake at 190°C for 15 minutes.", "Serve with steamed asparagus."]}, {"title": "Zucchini Noodle Bolognese", "time": "35 min", "tags": ["low-carb", "high-protein"], "ingredients": ["2 spiralized zucchini", "150g lean ground beef", "1 cup tomato sauce", "1 diced onion", "Grated parmesan"], "steps": ["Brown beef with onion.", "Add tomato sauce and simmer 20 minutes.", "Toss with zucchini noodles and top with parmesan."]}, {"title": "Shrimp Stir-Fry with Brown Rice", "time": "20 min", "tags": ["high-protein", "low-carb"], "ingredients": ["150g shrimp", "1 cup mixed vegetables", "1/2 cup cooked brown rice", "1 tbsp soy sauce", "1 clove garlic, minced"], "steps": ["Sauté garlic then shrimp until pink.", "Add vegetables and stir-fry 4 minutes.", "Serve over brown rice with soy sauce."]}, {"title": "Stuffed Bell Peppers", "time": "45 min", "tags": ["fiber", "high-protein"], "ingredients": ["4 bell peppers", "150g ground turkey", "1/2 cup cooked quinoa", "1/2 cup tomato sauce", "Grated cheese"], "steps": ["Mix turkey, quinoa and tomato sauce.", "Stuff peppers and place in a baking dish.", "Bake at 190°C for 30 minutes, topping with cheese near the end."]}, {"title": "Grilled Steak with Asparagus", "time": "25 min", "tags": ["high-protein", "low-carb"], "ingredients": ["150g lean steak", "1 bunch asparagus", "1 tbsp olive oil", "1 clove garlic", "Cracked pepper"], "steps": ["Season and grill steak to preference.", "Sauté asparagus with garlic and olive oil.", "Rest steak briefly, then serve together."]}, {"title": "Vegetable and Chickpea Curry", "time": "35 min", "tags": ["vegan", "fiber"], "ingredients": ["1 cup chickpeas", "1 cup diced cauliflower", "1 cup spinach", "1/2 cup coconut milk", "1 tbsp curry paste"], "steps": ["Sauté curry paste briefly.", "Add cauliflower, chickpeas and coconut milk; simmer 20 minutes.", "Stir in spinach until wilted and serve."]}, {"title": "Baked Chicken Thighs with Brussels Sprouts", "time": "40 min", "tags": ["high-protein", "low-carb"], "ingredients": ["2 chicken thighs, skin removed", "2 cups halved Brussels sprouts", "1 tbsp olive oil", "1 tsp garlic powder", "Pepper to taste"], "steps": ["Toss Brussels sprouts with oil and seasoning.", "Arrange chicken and sprouts on a tray.", "Bake at 200°C for 30 minutes until cooked through."]}, {"title": "Miso-Glazed Salmon with Rice", "time": "25 min", "tags": ["omega-3"], "ingredients": ["150g salmon fillet", "1 tbsp miso paste", "1 tsp honey", "1/2 cup cooked rice", "Steamed bok choy"], "steps": ["Mix miso and honey; brush over salmon.", "Bake at 200°C for 12 minutes.", "Serve with rice and steamed bok choy."]}, {"title": "Eggplant and Chickpea Stew", "time": "40 min", "tags": ["vegan", "fiber"], "ingredients": ["1 diced eggplant", "1 cup chickpeas", "1 cup diced tomato", "1 diced onion", "1 tsp cumin"], "steps": ["Sauté onion and eggplant until softened.", "Add tomato, chickpeas and cumin; simmer 25 minutes.", "Season and serve warm."]}, {"title": "Lemon Herb Roast Chicken Breast", "time": "30 min", "tags": ["high-protein", "low-carb"], "ingredients": ["150g chicken breast", "1 lemon, zested and juiced", "1 tbsp olive oil", "Fresh thyme", "Roasted carrots"], "steps": ["Marinate chicken in lemon, oil and thyme for 10 minutes.", "Roast at 200°C for 20 minutes.", "Serve with roasted carrots."]}, {"title": "Baked Tilapia Tacos", "time": "25 min", "tags": ["high-protein", "low-carb"], "ingredients": ["2 tilapia fillets", "4 small corn tortillas", "1 cup shredded cabbage", "1 lime", "Greek yogurt sauce"], "steps": ["Bake seasoned tilapia at 200°C for 12 minutes.", "Warm tortillas and flake fish into them.", "Top with cabbage, lime and yogurt sauce."]}, {"title": "Vegetable Lasagna with Cottage Cheese", "time": "55 min", "tags": ["vegetarian", "fiber"], "ingredients": ["Whole-wheat lasagna sheets", "2 cups mixed vegetables", "1 cup cottage cheese", "1 cup tomato sauce", "Grated mozzarella"], "steps": ["Layer sauce, noodles, vegetables and cottage cheese in a dish.", "Repeat layers and top with mozzarella.", "Bake at 190°C for 35 minutes."]}, {"title": "Garlic Shrimp with Zucchini Ribbons", "time": "20 min", "tags": ["high-protein", "low-carb"], "ingredients": ["150g shrimp", "2 zucchini, ribboned", "2 cloves garlic, minced", "1 tbsp olive oil", "Chili flakes"], "steps": ["Sauté garlic in olive oil until fragrant.", "Add shrimp and cook until pink.", "Toss with zucchini ribbons and chili flakes."]}, {"title": "Turkey Meatloaf with Roasted Carrots", "time": "50 min", "tags": ["high-protein"], "ingredients": ["300g ground turkey", "1/4 cup oats", "1 egg", "1/4 cup tomato sauce", "2 cups baby carrots"], "steps": ["Mix turkey, oats, egg and half the tomato sauce; form a loaf.", "Bake at 180°C for 35 minutes, topping with remaining sauce.", "Roast carrots alongside and serve."]}, {"title": "Black Bean Stuffed Sweet Potatoes", "time": "45 min", "tags": ["vegan", "fiber"], "ingredients": ["2 sweet potatoes", "1 cup black beans", "1/2 cup corn", "2 tbsp salsa", "Fresh cilantro"], "steps": ["Bake sweet potatoes at 200°C for 40 minutes until tender.", "Warm beans, corn and salsa together.", "Split potatoes and fill with the bean mixture."]}, {"title": "Pesto Chicken with Green Beans", "time": "30 min", "tags": ["high-protein", "low-carb"], "ingredients": ["150g chicken breast", "2 tbsp basil pesto", "2 cups green beans", "1 tbsp olive oil", "Cherry tomatoes"], "steps": ["Coat chicken with pesto and bake at 200°C for 20 minutes.", "Sauté green beans and tomatoes in olive oil.", "Slice chicken and serve over the vegetables."]}, {"title": "Baked Trout with Almonds", "time": "25 min", "tags": ["omega-3", "low-carb"], "ingredients": ["150g trout fillet", "2 tbsp sliced almonds", "1 tbsp olive oil", "Lemon wedge", "Steamed spinach"], "steps": ["Season trout and place on a baking tray.", "Bake at 200°C for 15 minutes, scattering almonds in the last 5 minutes.", "Serve with lemon and steamed spinach."]}, {"title": "Vegetable Fried Rice with Egg", "time": "20 min", "tags": ["vegetarian", "fiber"], "ingredients": ["1 cup cooked brown rice", "2 eggs", "1 cup mixed diced vegetables", "1 tbsp soy sauce", "1 tsp sesame oil"], "steps": ["Scramble eggs and set aside.", "Stir-fry vegetables in sesame oil until tender.", "Add rice, egg and soy sauce; toss until heated through."]}, {"title": "Rosemary Pork Tenderloin with Squash", "time": "40 min", "tags": ["high-protein", "low-carb"], "ingredients": ["200g pork tenderloin", "1 cup cubed butternut squash", "1 tbsp olive oil", "Fresh rosemary", "Pepper to taste"], "steps": ["Season pork with rosemary and pepper.", "Roast pork and squash together at 200°C for 25 minutes.", "Rest briefly, slice and serve."]}, {"title": "Moroccan Chickpea and Vegetable Tagine", "time": "40 min", "tags": ["vegan", "fiber"], "ingredients": ["1 cup chickpeas", "1 diced zucchini", "1 diced carrot", "1 cup diced tomato", "1 tsp cinnamon and cumin"], "steps": ["Sauté carrot and zucchini for 5 minutes.", "Add chickpeas, tomato and spices; simmer 25 minutes.", "Serve warm, optionally over couscous."]}, {"title": "Grilled Chicken Fajita Bowl", "time": "25 min", "tags": ["high-protein", "low-carb"], "ingredients": ["150g sliced chicken breast", "1 sliced bell pepper", "1/2 sliced onion", "1/2 cup cooked rice", "Lime and cilantro"], "steps": ["Sauté chicken, pepper and onion with fajita seasoning.", "Fluff the rice in a bowl.", "Top rice with the chicken mixture, lime and cilantro."]}], "dessert": [{"title": "Dark Chocolate Avocado Mousse", "time": "10 min + chill", "tags": ["vegan", "fiber"], "ingredients": ["1 ripe avocado", "3 tbsp cocoa powder", "2 tbsp maple syrup", "1/4 cup milk of choice", "Pinch of salt"], "steps": ["Blend all ingredients until silky smooth.", "Spoon into small glasses.", "Chill for at least 1 hour before serving."]}, {"title": "Greek Yogurt Berry Parfait", "time": "5 min", "tags": ["high-protein", "quick"], "ingredients": ["1 cup Greek yogurt", "1/2 cup mixed berries", "2 tbsp granola", "1 tsp honey"], "steps": ["Layer yogurt and berries in a glass.", "Repeat layers, finishing with berries.", "Top with granola and a drizzle of honey."]}, {"title": "Baked Cinnamon Apples", "time": "25 min", "tags": ["vegan", "fiber"], "ingredients": ["2 apples, cored", "1 tsp cinnamon", "1 tbsp honey", "1 tbsp chopped walnuts", "Pinch of nutmeg"], "steps": ["Fill cored apples with walnuts, cinnamon and honey.", "Bake at 190°C for 20 minutes until soft.", "Serve warm with a dusting of nutmeg."]}, {"title": "Frozen Banana Nice Cream", "time": "10 min", "tags": ["vegan", "fiber"], "ingredients": ["3 frozen bananas", "1 tbsp cocoa powder (optional)", "1 tbsp nut butter", "Splash of milk of choice"], "steps": ["Blend frozen bananas until creamy, adding milk as needed.", "Mix in cocoa powder or nut butter if using.", "Serve immediately as soft-serve, or freeze to firm up."]}, {"title": "No-Bake Energy Bites", "time": "15 min", "tags": ["vegan", "fiber"], "ingredients": ["1 cup rolled oats", "1/2 cup nut butter", "1/4 cup honey", "2 tbsp mini dark chocolate chips", "1 tsp vanilla"], "steps": ["Mix all ingredients in a bowl until combined.", "Roll into small balls.", "Refrigerate 30 minutes to set before serving."]}, {"title": "Mixed Berry Chia Jam Cups", "time": "10 min + chill", "tags": ["vegan", "fiber"], "ingredients": ["2 cups mixed berries", "2 tbsp chia seeds", "1 tbsp maple syrup", "Yogurt to layer"], "steps": ["Simmer berries gently until they break down, about 8 minutes.", "Stir in chia seeds and maple syrup; cool.", "Layer the jam with yogurt in small cups and chill."]}, {"title": "Baked Pears with Honey and Walnuts", "time": "25 min", "tags": ["vegetarian", "fiber"], "ingredients": ["2 pears, halved", "1 tbsp honey", "2 tbsp chopped walnuts", "1/2 tsp cinnamon"], "steps": ["Place pear halves cut-side up in a baking dish.", "Drizzle with honey and sprinkle cinnamon and walnuts.", "Bake at 190°C for 20 minutes until tender."]}, {"title": "Dark Chocolate Dipped Strawberries", "time": "15 min", "tags": ["vegan-option", "antioxidant"], "ingredients": ["12 fresh strawberries", "100g dark chocolate (70%+)", "1 tsp coconut oil"], "steps": ["Melt chocolate with coconut oil until smooth.", "Dip strawberries halfway into the chocolate.", "Place on parchment paper and chill until set."]}, {"title": "Pumpkin Spice Energy Balls", "time": "15 min", "tags": ["vegan", "fiber"], "ingredients": ["1 cup dates, pitted", "1/2 cup pumpkin puree", "1 cup oats", "1 tsp pumpkin spice", "2 tbsp pumpkin seeds"], "steps": ["Blend dates and pumpkin puree until paste-like.", "Mix in oats and pumpkin spice.", "Roll into balls and coat with pumpkin seeds."]}, {"title": "Almond Flour Chocolate Chip Cookies", "time": "25 min", "tags": ["gluten-free", "low-sugar"], "ingredients": ["2 cups almond flour", "1/4 cup honey", "1 egg", "1/4 cup dark chocolate chips", "1/2 tsp baking soda"], "steps": ["Mix all ingredients into a soft dough.", "Scoop onto a lined baking tray.", "Bake at 180°C for 10-12 minutes until golden."]}, {"title": "Mango Coconut Chia Pudding", "time": "10 min + chill", "tags": ["vegan", "fiber"], "ingredients": ["1/3 cup chia seeds", "1 cup coconut milk", "1/2 cup diced mango", "1 tbsp maple syrup"], "steps": ["Whisk chia seeds into coconut milk and maple syrup.", "Refrigerate at least 3 hours until thickened.", "Top with diced mango before serving."]}, {"title": "Baked Peach Crumble", "time": "35 min", "tags": ["vegetarian", "fiber"], "ingredients": ["4 sliced peaches", "1/2 cup oats", "2 tbsp almond flour", "2 tbsp honey", "1 tsp cinnamon"], "steps": ["Arrange peach slices in a baking dish.", "Mix oats, almond flour, honey and cinnamon; scatter over peaches.", "Bake at 190°C for 25 minutes until golden."]}, {"title": "Ricotta and Honey Stuffed Dates", "time": "10 min", "tags": ["vegetarian", "quick"], "ingredients": ["10 Medjool dates, pitted", "1/2 cup ricotta cheese", "1 tbsp honey", "Chopped pistachios"], "steps": ["Slit dates open and fluff ricotta inside.", "Arrange on a plate.", "Drizzle with honey and scatter pistachios."]}, {"title": "Berry Oat Crumble Bars", "time": "40 min", "tags": ["fiber", "vegan-option"], "ingredients": ["1 1/2 cups oats", "1/2 cup almond flour", "1/3 cup honey", "1 1/2 cups mixed berries", "1 tbsp chia seeds"], "steps": ["Press two-thirds of the oat mixture into a lined pan as a base.", "Top with berries mixed with chia seeds, then remaining oat mixture.", "Bake at 180°C for 30 minutes and cool before slicing."]}, {"title": "Coconut Yogurt Fruit Popsicles", "time": "10 min + freeze", "tags": ["vegan", "quick"], "ingredients": ["2 cups coconut yogurt", "1 cup diced mixed fruit", "2 tbsp honey"], "steps": ["Stir honey into yogurt.", "Layer yogurt and fruit into popsicle molds.", "Freeze at least 4 hours until solid."]}, {"title": "Dark Chocolate Banana Bites", "time": "10 min + freeze", "tags": ["vegan", "quick"], "ingredients": ["2 bananas, sliced", "100g dark chocolate, melted", "1 tbsp crushed peanuts"], "steps": ["Dip banana slices into melted chocolate.", "Sprinkle with crushed peanuts.", "Freeze on a tray until firm, about 1 hour."]}, {"title": "Carrot Cake Energy Bites", "time": "20 min", "tags": ["vegan", "fiber"], "ingredients": ["1 cup grated carrot", "1 cup dates, pitted", "1 cup oats", "1 tsp cinnamon", "2 tbsp shredded coconut"], "steps": ["Pulse dates and carrot in a food processor until paste-like.", "Add oats and cinnamon; pulse to combine.", "Roll into balls and coat with shredded coconut."]}, {"title": "Apple Cinnamon Baked Oatmeal Cups", "time": "30 min", "tags": ["fiber", "vegan-option"], "ingredients": ["2 cups oats", "2 eggs", "1 cup milk", "1 diced apple", "1 tsp cinnamon"], "steps": ["Mix all ingredients in a bowl.", "Divide into a muffin tin.", "Bake at 180°C for 20 minutes until set."]}, {"title": "Watermelon Mint Sorbet", "time": "15 min + freeze", "tags": ["vegan", "low-sugar"], "ingredients": ["4 cups cubed watermelon", "1 tbsp lime juice", "5 mint leaves", "1 tsp honey"], "steps": ["Blend watermelon, lime juice, mint and honey until smooth.", "Pour into a shallow container.", "Freeze 4-6 hours, stirring occasionally, until scoopable."]}, {"title": "Peanut Butter Banana Nice Cream Sandwiches", "time": "15 min + freeze", "tags": ["vegan", "fiber"], "ingredients": ["3 frozen bananas, blended", "2 tbsp peanut butter", "8 oat cookies"], "steps": ["Blend frozen bananas with peanut butter until creamy.", "Sandwich a scoop between two oat cookies.", "Freeze 1 hour until firm before serving."]}, {"title": "Baked Stuffed Apples with Oats", "time": "30 min", "tags": ["vegan-option", "fiber"], "ingredients": ["4 apples, cored", "1/3 cup oats", "2 tbsp maple syrup", "1 tsp cinnamon", "2 tbsp chopped pecans"], "steps": ["Mix oats, maple syrup, cinnamon and pecans.", "Stuff the mixture into cored apples.", "Bake at 190°C for 25 minutes until tender."]}, {"title": "Yogurt Bark with Berries and Nuts", "time": "10 min + freeze", "tags": ["high-protein", "quick"], "ingredients": ["2 cups Greek yogurt", "2 tbsp honey", "1/2 cup mixed berries", "2 tbsp chopped nuts"], "steps": ["Spread yogurt mixed with honey onto a lined tray.", "Scatter berries and nuts over the top.", "Freeze 3 hours, then break into shards to serve."]}, {"title": "Roasted Cinnamon Pears with Yogurt", "time": "25 min", "tags": ["vegetarian", "fiber"], "ingredients": ["2 pears, sliced", "1 tsp cinnamon", "1 tbsp honey", "1/2 cup Greek yogurt", "Chopped almonds"], "steps": ["Toss pear slices with cinnamon and honey.", "Roast at 200°C for 15 minutes until caramelized.", "Serve warm over yogurt with chopped almonds."]}, {"title": "Lemon Yogurt Cake (Light)", "time": "45 min", "tags": ["vegetarian"], "ingredients": ["1 1/2 cups whole-wheat flour", "1 cup Greek yogurt", "2 eggs", "1/3 cup honey", "Zest of 1 lemon"], "steps": ["Whisk yogurt, eggs, honey and lemon zest together.", "Fold in flour until just combined.", "Bake in a loaf pan at 180°C for 35 minutes."]}, {"title": "Strawberry Banana Frozen Yogurt Bites", "time": "10 min + freeze", "tags": ["high-protein", "quick"], "ingredients": ["1 cup Greek yogurt", "1/2 cup diced strawberries", "1/2 sliced banana", "1 tbsp honey"], "steps": ["Stir honey into yogurt.", "Spoon small dollops onto a lined tray, topping each with fruit.", "Freeze 2 hours until firm."]}], "drinks": [{"title": "Green Detox Smoothie", "time": "5 min", "tags": ["vegan", "antioxidant"], "ingredients": ["1 cup spinach", "1/2 cucumber", "1/2 green apple", "1/2 lemon, juiced", "1 cup water"], "steps": ["Add all ingredients to a blender.", "Blend until smooth.", "Pour over ice and serve immediately."]}, {"title": "Berry Antioxidant Smoothie", "time": "5 min", "tags": ["vegan", "antioxidant"], "ingredients": ["1 cup mixed berries", "1/2 banana", "1 cup almond milk", "1 tbsp chia seeds"], "steps": ["Combine all ingredients in a blender.", "Blend until creamy and smooth.", "Serve chilled in a tall glass."]}, {"title": "Turmeric Ginger Immunity Tonic", "time": "10 min", "tags": ["anti-inflammatory"], "ingredients": ["1 cup water", "1/2 tsp turmeric", "1/2 tsp grated ginger", "1 tsp honey", "Squeeze of lemon"], "steps": ["Warm water gently in a saucepan.", "Whisk in turmeric and ginger.", "Strain if desired, sweeten with honey and lemon."]}, {"title": "Cucumber Mint Infused Water", "time": "5 min", "tags": ["hydration", "low-cal"], "ingredients": ["1 liter water", "1/2 cucumber, sliced", "10 mint leaves", "1/2 lime, sliced"], "steps": ["Combine cucumber, mint and lime in a pitcher.", "Add water and stir gently.", "Refrigerate at least 1 hour before serving."]}, {"title": "Tropical Green Smoothie", "time": "5 min", "tags": ["vegan", "fiber"], "ingredients": ["1 cup spinach", "1/2 cup pineapple", "1/2 banana", "1 cup coconut water"], "steps": ["Blend all ingredients until smooth.", "Adjust thickness with more coconut water if needed.", "Pour into a glass and serve immediately."]}, {"title": "Beetroot and Apple Juice", "time": "10 min", "tags": ["antioxidant"], "ingredients": ["1 small beetroot", "2 apples", "1/2 lemon, juiced", "1 cup water"], "steps": ["Juice or blend beetroot and apples together.", "Strain if using a blender.", "Stir in lemon juice and serve chilled."]}, {"title": "Matcha Almond Milk Latte", "time": "5 min", "tags": ["antioxidant", "quick"], "ingredients": ["1 tsp matcha powder", "1 cup warm almond milk", "1 tsp honey", "Splash of hot water"], "steps": ["Whisk matcha with a splash of hot water until smooth.", "Warm the almond milk.", "Combine, sweeten with honey and whisk to froth."]}, {"title": "Watermelon Lime Cooler", "time": "5 min", "tags": ["hydration", "low-cal"], "ingredients": ["2 cups cubed watermelon", "1 lime, juiced", "1 cup cold water", "Mint leaves"], "steps": ["Blend watermelon and lime juice until smooth.", "Stir in cold water.", "Pour over ice and garnish with mint."]}, {"title": "Golden Milk (Turmeric Latte)", "time": "10 min", "tags": ["anti-inflammatory"], "ingredients": ["1 cup milk of choice", "1/2 tsp turmeric", "Pinch of black pepper", "1/2 tsp cinnamon", "1 tsp honey"], "steps": ["Warm milk gently in a saucepan.", "Whisk in turmeric, pepper and cinnamon.", "Sweeten with honey and serve warm."]}, {"title": "Carrot Orange Ginger Juice", "time": "10 min", "tags": ["antioxidant"], "ingredients": ["3 carrots", "2 oranges, peeled", "1/2 tsp grated ginger", "1/2 cup water"], "steps": ["Juice or blend carrots and oranges with ginger.", "Strain if using a blender.", "Stir in water and serve chilled."]}, {"title": "Iced Hibiscus Tea", "time": "10 min + chill", "tags": ["antioxidant", "low-cal"], "ingredients": ["4 hibiscus tea bags", "4 cups hot water", "1 tbsp honey", "Lime slices"], "steps": ["Steep tea bags in hot water for 5 minutes.", "Sweeten with honey and let cool.", "Chill, pour over ice and garnish with lime."]}, {"title": "Blueberry Lemon Detox Water", "time": "5 min", "tags": ["hydration", "antioxidant"], "ingredients": ["1 liter water", "1/2 cup blueberries", "1 lemon, sliced", "Few basil leaves"], "steps": ["Lightly muddle blueberries in a pitcher.", "Add lemon slices, basil and water.", "Refrigerate 1 hour before serving."]}, {"title": "Peanut Butter Banana Protein Shake", "time": "5 min", "tags": ["high-protein", "quick"], "ingredients": ["1 banana", "1 scoop protein powder", "1 tbsp peanut butter", "1 cup milk of choice"], "steps": ["Add all ingredients to a blender.", "Blend until smooth and creamy.", "Pour into a glass and enjoy immediately."]}, {"title": "Pineapple Ginger Anti-Inflammatory Smoothie", "time": "5 min", "tags": ["anti-inflammatory"], "ingredients": ["1 cup pineapple chunks", "1/2 tsp grated ginger", "1/2 cup coconut water", "Squeeze of lime"], "steps": ["Combine all ingredients in a blender.", "Blend until smooth.", "Serve immediately over ice."]}, {"title": "Chamomile Lavender Calming Tea", "time": "10 min", "tags": ["relaxation", "low-cal"], "ingredients": ["1 chamomile tea bag", "1/2 tsp dried lavender", "1 cup hot water", "1 tsp honey"], "steps": ["Steep chamomile and lavender in hot water for 5 minutes.", "Strain out the lavender if loose.", "Sweeten with honey and sip warm."]}]};
+const CATS = [
+  {key:"breakfast", label:"Breakfast"},
+  {key:"lunch", label:"Lunch"},
+  {key:"dinner", label:"Dinner"},
+  {key:"dessert", label:"Dessert"},
+  {key:"drinks", label:"Healthy Drinks"},
+];
+
+function timeIcon(){
+  return '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>';
+}
+
+function cardHTML(cat, idx, r){
+  const tags = r.tags.slice(0,2).map(t => `<span>${t}</span>`).join('');
+  const ingPreview = r.ingredients.slice(0,3).join(', ') + (r.ingredients.length > 3 ? '…' : '');
+  return `<div class="card" data-cat="${cat}" data-idx="${idx}" data-search="${(r.title + ' ' + r.ingredients.join(' ')).toLowerCase()}">
+    <h3>${r.title}</h3>
+    <div class="meta"><span class="time">${timeIcon()} ${r.time}</span></div>
+    <p class="ing-preview">${ingPreview}</p>
+    <div class="taglist">${tags}</div>
+    <div class="open-hint">View full recipe &rarr;</div>
+  </div>`;
+}
+
+function buildSections(){
+  const main = document.getElementById('main');
+  const emptyState = document.getElementById('emptyState');
+  CATS.forEach(c => {
+    const list = DATA[c.key];
+    const section = document.createElement('section');
+    section.className = 'cat-section';
+    section.id = 'cat-' + c.key;
+    section.dataset.cat = c.key;
+    const numLabel = String(CATS.indexOf(c)+1).padStart(2,'0');
+    section.innerHTML = `
+      <div class="section-head">
+        <div><span class="tag">${numLabel}</span><h2>${c.label}</h2></div>
+        <div class="count">${list.length} recipes</div>
+      </div>
+      <div class="grid">${list.map((r,i) => cardHTML(c.key, i, r)).join('')}</div>
+    `;
+    main.insertBefore(section, emptyState);
+  });
+}
+buildSections();
+
+const allCards = Array.from(document.querySelectorAll('.card'));
+
+// ---- Modal ----
+const overlay = document.getElementById('overlay');
+const modalContent = document.getElementById('modalContent');
+function openModal(cat, idx){
+  const r = DATA[cat][idx];
+  const catLabel = CATS.find(c => c.key === cat).label;
+  modalContent.innerHTML = `
+    <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+    <div class="cat-tag">${catLabel}</div>
+    <h3>${r.title}</h3>
+    <div class="meta"><span class="time">${timeIcon()} ${r.time}</span></div>
+    <div class="taglist">${r.tags.map(t => `<span>${t}</span>`).join('')}</div>
+    <h4>Ingredients</h4>
+    <ul>${r.ingredients.map(i => `<li>${i}</li>`).join('')}</ul>
+    <h4>Method</h4>
+    <ol>${r.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+  `;
+  overlay.classList.add('show');
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(){
+  overlay.classList.remove('show');
+  document.body.style.overflow = '';
+}
+overlay.addEventListener('click', e => { if(e.target === overlay) closeModal(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
+
+document.getElementById('main').addEventListener('click', e => {
+  const card = e.target.closest('.card');
+  if(!card) return;
+  openModal(card.dataset.cat, parseInt(card.dataset.idx,10));
+});
+
+// ---- Filter chips ----
+const chips = document.querySelectorAll('.chip');
+let activeCat = 'all';
+chips.forEach(chip => {
+  chip.addEventListener('click', () => {
+    chips.forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    activeCat = chip.dataset.cat;
+    applyFilters();
+    if(activeCat !== 'all'){
+      document.getElementById('cat-' + activeCat).scrollIntoView({behavior:'smooth', block:'start'});
+    }
+  });
+});
+
+// ---- Search ----
+const searchInput = document.getElementById('searchInput');
+searchInput.addEventListener('input', applyFilters);
+
+function applyFilters(){
+  const q = searchInput.value.trim().toLowerCase();
+  let visibleCount = 0;
+  document.querySelectorAll('.cat-section').forEach(section => {
+    const cat = section.dataset.cat;
+    let sectionVisible = 0;
+    section.querySelectorAll('.card').forEach(card => {
+      const matchesCat = activeCat === 'all' || activeCat === cat;
+      const matchesSearch = !q || card.dataset.search.includes(q);
+      const show = matchesCat && matchesSearch;
+      card.style.display = show ? '' : 'none';
+      if(show){ sectionVisible++; visibleCount++; }
+    });
+    section.style.display = (sectionVisible === 0) ? 'none' : '';
+  });
+  document.getElementById('emptyState').classList.toggle('show', visibleCount === 0);
+}
+</script>
+</body>
+</html>
